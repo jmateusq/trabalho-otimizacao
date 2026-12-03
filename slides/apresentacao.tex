@@ -216,20 +216,23 @@
   \begin{beamercolorbox}[rounded=true,sep=4pt]{comando}
     \small\ttfamily python3 main.py
   \end{beamercolorbox}
-  \vspace{3pt}
-  \begin{beamercolorbox}[rounded=true,sep=5pt]{terminal}
-    \scriptsize\ttfamily
-    {\color{black!60}\# saída resumida}\par
-    N=2  Q=tridiag(2, 0.5)  x0=[1.\ 0.]  tol=1e-08  alpha=0.1\par
-    lambda(Q) in [1.5000, 2.5000]  kappa=1.667\par
-    \smallskip
-    gradiente const alpha=0.1  iters=113  f=2.5e-17  ||x-x*||=5.8e-09\par
-    gradiente exato            iters= 13  f=2.4e-17  ||x-x*||=5.4e-09\par
-    gradiente Armijo           iters= 15  f=9.9e-18  ||x-x*||=2.8e-09\par
-    Newton                     iters=  4  f=9.3e-23  ||x-x*||=1.0e-11\par
-    \smallskip
-    conferencia: grad alpha=0.1  teorico=(0.7, -0.05)   |diff|=0\par
-    conferencia: Newton          teorico~(0.4103, -0.1026)  |diff|=2.6e-09
+  \begin{beamercolorbox}[rounded=true,sep=5pt,wd=1.08\textwidth,center]{terminal}
+    \scriptsize\ttfamily\setlength{\tabcolsep}{2pt}
+    N=2 \ Q=tridiag(2, 0.5) \ x0=[1., 0.] \ tol=1e-08 \ $\alpha$=0.1\par
+    $\lambda$(Q) $\in$ [1.5000, 2.5000] \ $\kappa$=1.667\par
+    \begin{tabular}{@{}l r r r r@{}}
+      gradiente const $\alpha$=0.1      & iters=99   & f=2.383102e-15 & $\Vert\nabla f\Vert$=8.455e-08 & $\Vert x-x^{*}\Vert$=5.637e-08\\
+      gradiente exato                   & iters=13   & f=2.396058e-17 & $\Vert\nabla f\Vert$=9.117e-09 & $\Vert x-x^{*}\Vert$=5.381e-09\\
+      gradiente Armijo                  & iters=15   & f=9.900063e-18 & $\Vert\nabla f\Vert$=7.035e-09 & $\Vert x-x^{*}\Vert$=2.815e-09\\
+      Newton                            & iters=4    & f=9.275569e-23 & $\Vert\nabla f\Vert$=1.856e-11 & $\Vert x-x^{*}\Vert$=1.030e-11\\
+    \end{tabular}\par
+    tempos (ms): const 3,29 \ exato 1,95 \ Armijo 0,88 \ Newton 0,30\par
+    Conferência com o cálculo manual (slides):\par
+    \begin{tabular}{@{}l l l@{}}
+      \ gradiente $\alpha$=0,1 : x1 teórico=(0.7, -0.05)   & código=(0.7000, -0.0500)  & |diff|=0.0e+00\\
+      \ Newton          : x1 teórico$\approx$(0.4103, -0.1026) & código=(0.4103, -0.1026)  & |diff|=2.6e-09\\
+      \ passo exato em x0: $\alpha^{*}$ = 0.3124 & (a fórmula só-quadrática daria 0.4625) & \\
+    \end{tabular}
   \end{beamercolorbox}
   \vspace{3pt}
   \begin{columns}[T]
@@ -511,29 +514,29 @@
     Sensibilidade & $\alpha$, curvatura, $x_0$ & $x_0$; sem busca linear global \\
     Requisitos & apenas $\nabla f$ & $Hf$ + solver linear \\
     \bottomrule
-  \end{tabular}}\\[2pt]
-  {\scriptsize *Com a tridiagonal explorada: gradiente $O(N)$ e solver
-  $O(N)$; o código atual monta $Q$ densa.}
+  \end{tabular}}\\
+  {\scriptsize *Com a tridiagonal explorada: ambos $O(N)$; o código monta $Q$ densa.}
   \vfill
-  \begin{itemize}\footnotesize
+  \begin{itemize}\scriptsize
     \item \textcolor{cArmijo}{\textbf{Gradiente}}: barato por iteração,
       mas linear; em vales estreitos zigue-zagueia e pode divergir
       (Execuções 2 e 3);
     \item \textcolor{cNewton}{\textbf{Newton}}: modelo quadrático domina
-      perto de $x^{*}$; garantia local quadrática e ordem $\approx3$
-      observada neste exemplo; preço:
+      perto de $x^{*}$; ordem $\approx3$ observada neste exemplo; preço:
       fatorar $Hf$ por iteração;
     \item \textbf{Compromisso}: com $N$ moderado e precisão alta,
-      Newton compensa neste conjunto de testes; não é garantia para todo
-      problema ou ponto inicial.
+      Newton compensa nos testes; não é garantia geral.
   \end{itemize}
 \end{frame}
 
 % ------------------------------------------------------------
 \begin{frame}[standout]
   Obrigado! \par
-  \small Perguntas e demo ao vivo a seguir. \par
-  \small\texttt{github.com/jmateusq/trabalho-otimizacao}
+  \vspace{14pt}
+  \includegraphics[height=2.6cm]{figs/qr-github.png}\par
+  \vspace{10pt}
+  \small\href{https://github.com/jmateusq/trabalho-otimizacao}
+    {\texttt{github.com/jmateusq/trabalho-otimizacao}}
 \end{frame}
 
 \end{document}
