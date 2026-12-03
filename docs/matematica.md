@@ -90,5 +90,6 @@ logo `‖e_{k+1}‖ ≈ 2‖Q^{-1}‖ ‖e_k‖³` — **ordem 3**. A garantia c
 Número de condição: `κ(Q) = λmax/λmin`. Nesta família `κ` **satura em ≈ 3**
 (`κ(2) = 1,67 → κ(∞) = 3,0`): para estudar condicionamento de verdade, os
 experimentos usam a extensão `tridiag(2, β)` com `β ∈ {0,5; 0,9; 0,99}`
-(`κ ≈ 3, 19, 199`) — declarada como extensão, pois o item (f) do enunciado
+(`κ ≈ 3, 19, 167` para `N=50`; para `β=0,99`, o limite é `κ→199` quando
+`N→∞`) — declarada como extensão, pois o item (f) do enunciado
 pede variação de `N` e `x0`, não de `κ` (este é item do Problema 7).
