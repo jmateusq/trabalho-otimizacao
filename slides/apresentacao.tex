@@ -414,7 +414,7 @@
       \footnotesize
       \textbf{Tempo} ($N=100$, esta máquina):\\
       const 8{,}9 ms \quad exato 4{,}5 ms\\
-      Armijo 15 ms \quad Newton 2{,}0 ms\\[4pt]
+      Armijo 8{,}6 ms \quad Newton 4{,}4 ms\\[4pt]
       \textbf{Precisão final} ($N=100$):\\
       gradientes $\sim 10^{-8}$ (critério de parada);\\
       Newton $\sim 10^{-13}$ (ultrapassa o critério).\\[4pt]
@@ -503,8 +503,8 @@
      & \textcolor{cArmijo}{\textbf{Gradiente}} & \textcolor{cNewton}{\textbf{Newton}} \\
     \midrule
     Custo por iteração & $O(N^2)$ denso* & $O(N^3)$ denso* \\
-    Convergência & linear ($q<1$) & ordem $\approx3$ (garantia 2) \\
-    Sensibilidade & $\alpha$, $\kappa(Q)$, $x_0$ & $x_0$ (pouco); $\kappa$ (não) \\
+    Convergência & linear ($q<1$) & quadrática local (observado $p\approx3$) \\
+    Sensibilidade & $\alpha$, curvatura, $x_0$ & $x_0$; sem busca linear global \\
     Requisitos & apenas $\nabla f$ & $Hf$ + solver linear \\
     \bottomrule
   \end{tabular}}\\[2pt]
@@ -516,7 +516,8 @@
       mas linear; em vales estreitos zigue-zagueia e pode divergir
       (Execuções 2 e 3);
     \item \textcolor{cNewton}{\textbf{Newton}}: modelo quadrático domina
-      perto de $x^{*}$; ordem $\approx3$ em 4--9 iterações; preço:
+      perto de $x^{*}$; garantia local quadrática e ordem $\approx3$
+      observada neste exemplo; preço:
       fatorar $Hf$ por iteração;
     \item \textbf{Compromisso}: com $N$ moderado e precisão alta,
       Newton compensa.

@@ -34,6 +34,8 @@ plt.rcParams.update({
 
 RESULTS_DIR = os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results")
+SLIDES_FIGS_DIR = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "slides", "figs")
 
 
 def _erro(hist):
@@ -80,6 +82,7 @@ def caso_inicial(tol=1e-8, alpha=0.1):
     res = comparar_metodos(Q, x0, tol=tol, alpha=alpha)
 
     os.makedirs(RESULTS_DIR, exist_ok=True)
+    os.makedirs(SLIDES_FIGS_DIR, exist_ok=True)
     cores = ["tab:blue", "tab:orange", "tab:green", "tab:red"]
 
     for chave, ylab, arq in [
@@ -100,6 +103,9 @@ def caso_inicial(tol=1e-8, alpha=0.1):
         plt.legend(fontsize=8)
         plt.tight_layout()
         plt.savefig(os.path.join(RESULTS_DIR, arq), dpi=150)
+        slide_name = {"fig1_f_iteracoes.png": "fig-f.png",
+                      "fig2_gnorm_iteracoes.png": "fig-gnorm.png"}[arq]
+        plt.savefig(os.path.join(SLIDES_FIGS_DIR, slide_name), dpi=150)
         plt.close()
 
     # Item (g): erro por iteração — comparação entre os QUATRO métodos
@@ -119,6 +125,7 @@ def caso_inicial(tol=1e-8, alpha=0.1):
     plt.tight_layout()
     plt.savefig(os.path.join(RESULTS_DIR, "fig3_erro_convergencia_local.png"),
                 dpi=150)
+    plt.savefig(os.path.join(SLIDES_FIGS_DIR, "fig-erro.png"), dpi=150)
     plt.close()
 
     print("\nTaxas locais observadas (últimas iterações):")
@@ -205,6 +212,7 @@ def vary_N(ns=(2, 5, 10, 20, 50, 100), tol=1e-8, alpha=0.1):
         ax.legend(fontsize=8)
     fig.tight_layout()
     fig.savefig(os.path.join(RESULTS_DIR, "fig4_desempenho_N.png"), dpi=150)
+    fig.savefig(os.path.join(SLIDES_FIGS_DIR, "fig-N.png"), dpi=150)
     plt.close(fig)
     print(f"\nGráfico salvo em {RESULTS_DIR}/fig4_desempenho_N.png")
 
