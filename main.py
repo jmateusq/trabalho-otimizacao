@@ -1,4 +1,4 @@
-"""Caso inicial + demo ao vivo — Problema 8 (apresentação em 03/12/2026).
+"""Caso inicial e demonstração ao vivo do Problema 8 (03/12/2026).
 
 Uso rápido (todos os parâmetros têm defaults do enunciado):
 
@@ -43,7 +43,7 @@ def parse_matriz(texto):
             Q = np.array([[float(v) for v in lin.split(",")]
                           for lin in texto.split(";")])
         except ValueError:
-            raise SystemExit("ERRO: --Q deve ser 'a,b;c,d' — linhas "
+            raise SystemExit("ERRO: --Q deve ser 'a,b;c,d'. Use linhas "
                              "separadas por ';' e valores por ','.")
     if Q.ndim != 2 or Q.shape[0] != Q.shape[1]:
         raise SystemExit(f"ERRO: Q deve ser quadrada (recebi {Q.shape}).")
@@ -58,7 +58,7 @@ def validar_Q(Q, forcar=False):
       por padrão rejeita; com --forcar roda mesmo assim (didático).
     """
     if not np.allclose(Q, Q.T):
-        print("AVISO: Q não é simétrica — usando a parte simétrica (Q+Q^T)/2 "
+        print("AVISO: Q não é simétrica. Usando a parte simétrica (Q+Q^T)/2 "
               "(x^T Q x só enxerga a parte simétrica).")
         Q = 0.5 * (Q + Q.T)
     lam = np.linalg.eigvalsh(Q)
@@ -66,17 +66,17 @@ def validar_Q(Q, forcar=False):
         if not forcar:
             raise SystemExit(
                 f"ERRO: Q não é definida positiva (lambda_min = {lam[0]:.4g}). "
-                "Nesse caso x* = 0 NÃO é o minimizador global — a hipótese do "
+                "Nesse caso x* = 0 não é o minimizador global. A hipótese do "
                 "enunciado falha. Use --forcar se quiser ver o que acontece.")
-        print("AVISO (--forcar): Q não é definida positiva — o problema deixa "
-              "de ser convexo: os métodos podem parar em SELAS ou mínimos "
+        print("AVISO (--forcar): Q não é definida positiva. O problema deixa "
+              "de ser convexo: os métodos podem parar em pontos de sela ou mínimos "
               "locais, sem garantia de mínimo global (o item b falha).")
     return Q
 
 
 def parse_args():
     p = argparse.ArgumentParser(
-        description="Problema 8 — Métodos do Gradiente e de Newton")
+        description="Problema 8: Métodos do Gradiente e de Newton")
     p.add_argument("--N", type=int, default=2,
                    help="número de variáveis (default: 2, caso do enunciado)")
     p.add_argument("--beta", type=float, default=0.5,
@@ -171,7 +171,7 @@ def main():
         print(f"λ(Q) ∈ [{lam[0]:.4f}, {lam[-1]:.4f}]  κ={lam[-1] / lam[0]:.3f}\n")
     else:
         print(f"λ(Q) ∈ [{lam[0]:.4f}, {lam[-1]:.4f}]  κ indefinido "
-              f"(λmin ≤ 0 — sem definição positiva)\n")
+              f"(λmin ≤ 0; matriz não definida positiva)\n")
 
     if a.metodo == "todos":
         from src.experiments import comparar_metodos

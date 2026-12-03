@@ -1,4 +1,4 @@
-"""Método de Newton — Problema 8.
+"""Método de Newton para o Problema 8.
 
 Atualização do enunciado (eq. 37):
 
@@ -9,10 +9,10 @@ linear
 
     Hf(x_k) d_k = ∇f(x_k)
 
-com numpy.linalg.solve — sem calcular a inversa da Hessiana.
+com numpy.linalg.solve, sem calcular a inversa da Hessiana.
 
 Conexão com a Aula 10: Newton é o gradiente pré-condicionado com
-P_k = [∇2f(x_k)]^{-1} (seção 7.10.3, eq. 7.51) — a Hessiana corrige as
+P_k = [∇2f(x_k)]^{-1} (seção 7.10.3, eq. 7.51). A Hessiana corrige as
 escalas locais e pode reduzir os efeitos do condicionamento. Isso não torna
 as iterações universalmente independentes do condicionamento nem garante
 convergência global sem salvaguardas. A teoria garante convergência

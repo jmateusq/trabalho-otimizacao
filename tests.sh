@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ============================================================
-#  Roteiro de testes — Problema 8 (Métodos do Gradiente e Newton)
-#  Uso:  bash tests.sh   (ou ./tests.sh) — roda a partir da raiz
+#  Roteiro de testes do Problema 8 (Métodos do Gradiente e Newton)
+#  Uso:  bash tests.sh (ou ./tests.sh), a partir da raiz
 # ============================================================
 set -u
 cd "$(dirname "$0")"     # garante execução a partir da raiz do repositório
