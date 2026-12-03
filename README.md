@@ -1,6 +1,6 @@
-# Trabalho — Otimização Matemática (DC/CCET/UFSCar)
+# Trabalho de Otimização Matemática (DC/CCET/UFSCar)
 
-**Problema 8 — Métodos do Gradiente e de Newton**
+**Problema 8: Métodos do Gradiente e de Newton**
 
 Repositório organizado para o trabalho da disciplina de Otimização Matemática.
 Apresentação: **03/12/2026**.
@@ -25,24 +25,20 @@ Generalização: `Q` tridiagonal (2 na diagonal, 0.5 nas sub/superdiagonais).
 
 | Eixo | Integrante | Papel | Aulas-âncora |
 |------|-----------|-------|--------------|
-| **A** | *a definir* | Modelagem & Teoria | 1, 2, 9 |
+| **A** | **Felipe** | Modelagem & Teoria | 1, 2, 9 |
 | **B** | **José** | Algoritmo & Implementação | 10 + Newton |
-| **C** | *a definir* | Experimentação & Análise Numérica | 9, 10 |
+| **C** | **André Fortes** | Experimentação & Análise Numérica | 9, 10 |
 
 > A avaliação é **individual**: todos devem compreender matemática, código e resultados.
 >
 > **Formação em trio autorizada pelo professor** (o post original do Classroom
 > previa duplas). Problema 8 reservado pelo grupo no Classroom.
 
-## Como o trabalho é paralelo (ninguém espera por ninguém)
+## Organização do trabalho
 
-A única dependência comum é o **contrato de interface** (ver `docs/plano.md`, seção 3).
-Ele é acordado em ~30 min no início. Depois, cada um trabalha isolado no seu eixo e
-há apenas **uma integração de 30 min** no dia 02/12.
-
-- **A** só precisa do enunciado → independente.
-- **B** implementa e testa sozinho no caso inicial → independente.
-- **C** programa contra o contrato usando um `stub.py` → não espera B.
+O contrato de interface está em `docs/plano.md`, seção 3. A implementação, a
+modelagem e os experimentos foram organizados em módulos separados para facilitar
+a integração e a revisão.
 
 ## Plano de ação
 
@@ -72,8 +68,8 @@ pip install -r requirements.txt
 python3 main.py            # caso do enunciado: os 4 métodos + conferência manual
 ```
 
-Todos os parâmetros têm linha de comando (defaults do enunciado) — úteis para
-a demo ao vivo:
+Os parâmetros podem ser definidos pela linha de comando. Estes exemplos também
+servem para demonstrar os métodos:
 
 ```bash
 python3 main.py --metodo const --alpha 1.2      # passo exagerado: divergência
@@ -84,8 +80,9 @@ python3 main.py --beta 0.99 --N 50 --metodo armijo   # vale estreito (κ≈167)
 python3 main.py --experimentos                  # gráficos + tabelas (eixo C)
 ```
 
-**Matriz Q personalizada** (hipótese do enunciado: simétrica definida positiva —
-é ela que garante x\*=0 único mínimo global; o programa valida e explica):
+**Matriz Q personalizada** (o enunciado exige que Q seja simétrica positiva
+definida. Essa condição garante que x*=0 seja o único mínimo global; o programa
+valida Q antes de executar):
 
 ```bash
 python3 main.py --Q "2,0.5;0.5,2"              # reproduz o caso do enunciado

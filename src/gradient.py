@@ -1,6 +1,6 @@
-"""Método do Gradiente — Problema 8: três escolhas de passo.
+"""Método do Gradiente para o Problema 8, com três escolhas de passo.
 
-Variantes (Aula 10 — Método do Gradiente):
+Variantes descritas na Aula 10 sobre o método do gradiente:
 
     "const"   alpha_k = alpha fixo (eq. 7.23). Condição de convergência
               0 < alpha < 2/lambda_max(Q) (eq. 7.25) demonstrada para função
@@ -10,7 +10,7 @@ Variantes (Aula 10 — Método do Gradiente):
               polinômio CÚBICO em `a`; resolvemos suas raízes em vez de usar
               a fórmula (g^T g)/(g^T Q g) da eq. 7.29, que só é exata para a
               parte quadrática (em x0 = (1,0) ela dá 0.4625 contra o exato
-              0.3124 — erro de 48% no passo).
+              0.3124, uma diferença de 48% no tamanho do passo).
     "armijo"  retrocesso com condição de Armijo (eq. 7.31): inicia em
               alpha = 1 e multiplica por rho = 0.5 até
               f(x - a g) <= f(x) - c a ||g||^2, com c = 1e-4.
@@ -75,7 +75,7 @@ def gradiente(Q, x0, method="armijo", alpha=0.1, tol=1e-8, max_iter=1000,
     method : "const" | "exact" | "armijo"
     alpha  : passo fixo (usado apenas em "const")
     tol    : tolerância combinada (gradiente e variações relativas)
-    c, rho : constantes de Armijo (c = 1e-4, rho = 0.5 — Aula 10)
+    c, rho : constantes de Armijo (c = 1e-4, rho = 0.5; ver Aula 10)
 
     Retorna (x, hist), com hist = {"x", "f", "gnorm", "alpha", "iters"}.
     """

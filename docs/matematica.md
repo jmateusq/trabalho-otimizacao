@@ -1,4 +1,4 @@
-# Referência Matemática — Problema 8
+# Referência Matemática: Problema 8
 
 ## Função objetivo
 
@@ -49,7 +49,8 @@ x_{k+1} = x_k − α_k ∇f(x_k)
   positiva com `φ'' > 0` (implementado em `src/gradient.py`).
   ⚠ A fórmula `(gᵀg)/(gᵀQg)` (eq. 7.29 da Aula 10) é exata **apenas para a
   parte quadrática**: em `x0 = (1,0)` dá `α = 0,4625`, contra o exato
-  `α ≈ 0,3124` (48% de erro) — por isso o código resolve o cúbico.
+  `α ≈ 0,3124` (48% de diferença). Por isso, o código resolve a equação
+  cúbica.
 - **Armijo (retrocesso):** aceita `α` se `f(x_k − α g) ≤ f(x_k) − c α ‖g‖²`,
   senão `α ← ρ α` iniciando em `α = 1` (eq. 7.31 da Aula 10; ex.: `c=1e-4`,
   `ρ=0.5`).
@@ -70,10 +71,10 @@ Q = [[2, 0.5], [0.5, 2]],  x0 = (1, 0)
 - `∇f(x0) = Q x0 + x0⊙³ = (2, 0.5) + (1, 0) = (3, 0.5)`
 - `Hf(x0) = Q + diag(3·1², 3·0²) = [[5, 0.5], [0.5, 2]]`
 
-**1ª iteração — gradiente (α = 0.1):**
+**1ª iteração: gradiente (α = 0.1)**
 `x1 = x0 − 0.1·(3, 0.5) = (0.7, −0.05)`
 
-**1ª iteração — Newton:**
+**1ª iteração: Newton**
 resolver `[[5,0.5],[0.5,2]] d = (3, 0.5)` → `d ≈ (0.5897, 0.1026)`;
 `x1 = x0 − d ≈ (0.4103, −0.1026)`.
 
@@ -81,7 +82,7 @@ resolver `[[5,0.5],[0.5,2]] d = (3, 0.5)` → `d ≈ (0.5897, 0.1026)`;
 parte quadrática; o primeiro termo não modelado é cúbico. Perto de `x* = 0`,
 `Hf → Q` e
 `x_{k+1} = 2 Q^{-1} x_k^{⊙3} + O(‖x_k‖^5)`,
-logo `‖e_{k+1}‖ ≈ 2‖Q^{-1}‖ ‖e_k‖³` — **ordem 3**. A garantia clássica
+logo `‖e_{k+1}‖ ≈ 2‖Q^{-1}‖ ‖e_k‖³`. Isso dá **ordem 3**. A garantia clássica
 (quadrática) continua válida; os experimentos confirmam `p ≈ 3` para `N=2`.
 
 ## Generalização
@@ -91,5 +92,5 @@ Número de condição: `κ(Q) = λmax/λmin`. Nesta família `κ` **satura em �
 (`κ(2) = 1,67 → κ(∞) = 3,0`): para estudar condicionamento de verdade, os
 experimentos usam a extensão `tridiag(2, β)` com `β ∈ {0,5; 0,9; 0,99}`
 (`κ ≈ 3, 19, 167` para `N=50`; para `β=0,99`, o limite é `κ→199` quando
-`N→∞`) — declarada como extensão, pois o item (f) do enunciado
+`N→∞`). Essa variação é uma extensão, pois o item (f) do enunciado
 pede variação de `N` e `x0`, não de `κ` (este é item do Problema 7).

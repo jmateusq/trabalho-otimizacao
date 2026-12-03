@@ -1,4 +1,4 @@
-"""Stub do contrato de interface — HISTÓRICO (pós-integração).
+"""Stub do contrato de interface, mantido para referência histórica.
 
 Durante o desenvolvimento paralelo, o eixo C programava contra estas
 assinaturas usando fórmulas mock. Após a integração, este módulo apenas

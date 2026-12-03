@@ -1,24 +1,24 @@
-# Plano de Trabalho — Problema 8: Gradiente e de Newton
+# Plano de Trabalho: Problema 8, Gradiente e Newton
 
 ## 1. Escopo
 
-- **Problema:** 8 — Métodos do Gradiente e de Newton.
+- **Problema:** 8, Métodos do Gradiente e de Newton.
 - **Função:** `f(x) = (1/2) xᵀQx + (1/4) Σ xᵢ⁴`, `Q` simétrica positiva definida.
 - **Métodos:** gradiente (constante, exato, Armijo) vs. Newton.
 - **Apresentação:** 03/12/2026.
 - **Grupo:** 3 integrantes.
 
-## 2. Princípio: PARALELISMO (ninguém espera por ninguém)
+## 2. Organização do trabalho
 
-A única dependência comum é o **contrato de interface** (seção 3), acordado em ~30 min
-no início do dia 01/12. Depois, cada um trabalha independente; há só **uma integração
-de 30 min** em 02/12.
+O **contrato de interface** (seção 3) foi a principal dependência entre as tarefas.
+Com as assinaturas definidas, teoria, implementação e experimentos puderam avançar
+em paralelo. A integração foi feita em 02/12.
 
-- C **não espera** B: programa contra o contrato e usa `stub.py` até integrar.
-- A **não espera** ninguém: só precisa do enunciado.
-- B **não espera** A nem C: implementa e testa sozinho no caso inicial.
+- Felipe desenvolveu a modelagem e a teoria a partir do enunciado.
+- José implementou os métodos de otimização.
+- André Fortes desenvolveu os experimentos e a análise numérica.
 
-## 3. Contrato de interface (único ponto de sincronização)
+## 3. Contrato de interface
 
 Assinaturas fixas (exemplo Python/NumPy):
 
@@ -35,21 +35,21 @@ Assinaturas fixas (exemplo Python/NumPy):
 
 | Aluno | Papel | Aulas | Itens | Entregável |
 |-------|-------|-------|-------|-----------|
-| **A** (a definir) | Modelagem & Teoria | 1,2,9 | a,b,c(manual) | texto + slides |
+| **A** (Felipe) | Modelagem & Teoria | 1,2,9 | a,b,c(manual) | texto + slides |
 | **B** (José) | Algoritmo & Implementação | 10+Newton | c,d | functions/gradient/newton |
-| **C** (a definir) | Experimentação & Análise | 9,10 | e,f,g,h | experiments + gráficos |
+| **C** (André Fortes) | Experimentação & Análise | 9,10 | e,f,g,h | experiments + gráficos |
 
-### A — Modelagem & Teoria
+### A: Modelagem & Teoria (Felipe)
 - Derivar `∇f` e `Hf` passo a passo; justificar convexidade e `x*=0`.
 - Calcular manualmente a 1ª iteração de Newton e do gradiente (α=0,1).
 - Montar slides iniciais.
 
-### B — Algoritmo & Implementação (José)
+### B: Algoritmo & Implementação (José)
 - Implementar `f`, `∇f`, `Hf`; gradiente const/exato/Armijo; Newton via `solve`.
 - Critérios de parada combinados; generalizar para `N` (Q tridiagonal).
 - Testar sozinho no caso inicial.
 
-### C — Experimentação & Análise
+### C: Experimentação & Análise (André Fortes)
 - Variar `N`, `x0` e `κ(Q)`; medir iterações, tempo, erro `‖xₖ−x*‖`.
 - Gráficos `f`, `‖∇f‖`, erro (log) gradiente×Newton; discussão (item h).
 
@@ -59,7 +59,7 @@ Assinaturas fixas (exemplo Python/NumPy):
 |--------|---|----------|---|
 | 01/12 manhã | matemática + slides | functions/gradient/newton | stub.py + experiments.py |
 | 01/12 tarde | revisar teoria | testar caso inicial | gráficos com stub |
-| 02/12 manhã | **integração 30 min** (trocar stub pelo real, rodar main.py) — todos | | |
+| 02/12 manhã | **integração 30 min** (trocar stub pelo real, rodar main.py), todos | | |
 | 02/12 tarde | ensaio 1 + perguntas | revisão do código | revisar gráficos |
 | 03/12 manhã | ajustes + slides PDF + ensaio 2 | | |
 | 03/12 | apresentação + demo | | |
@@ -70,7 +70,7 @@ Assinaturas fixas (exemplo Python/NumPy):
 2. **B (4 min):** métodos, código, sistema linear.
 3. **C (3 min):** experimentos, gráficos, iterações/tempo/erro, conclusão.
 
-## 7. Demo ao vivo (5–10 min)
+## 7. Demonstração (5 a 10 min)
 
 - `main.py` com parâmetros no topo (N, método, α, tol).
 - Ensaiar: mudar `N`, trocar método, mudar `x0`, aumentar `κ`, mudar `α`.

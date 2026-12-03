@@ -1,4 +1,4 @@
-"""Funções do Problema 8 — Otimização Matemática (DC/CCET/UFSCar).
+"""Funções do Problema 8 de Otimização Matemática (DC/CCET/UFSCar).
 
 Implementa, para
 

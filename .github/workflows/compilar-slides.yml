@@ -1,7 +1,7 @@
 name: Compilar slides (LaTeX -> PDF)
 
 # Recompila slides/apresentacao.pdf sempre que os fontes mudam no GitHub
-# (o .tex, as figuras, ou os markdowns do repo — README/docs).
+# (o .tex, as figuras ou os arquivos README e docs).
 # Se o PDF resultante for identico ao versionado, nada e publicado.
 
 on:
@@ -44,7 +44,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add slides/apresentacao.pdf
           if git diff --cached --quiet; then
-            echo "PDF inalterado — nada a publicar."
+            echo "PDF inalterado, nada a publicar."
           else
             git commit -m "Recompila slides/apresentacao.pdf (automatico) [skip ci]"
             git push

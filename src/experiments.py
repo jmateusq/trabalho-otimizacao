@@ -1,8 +1,8 @@
-"""Experimentos numéricos — itens (f), (g) e (h) do Problema 8.
+"""Experimentos numéricos dos itens f, g e h do Problema 8.
 
-Eixo C: variar N e pontos iniciais (item f), medir iterações, tempo e
-precisão, produzir gráficos do erro ||x_k - x*|| (item g) e discussão
-(item h). Gráficos salvos em results/.
+O módulo varia N e os pontos iniciais (item f), mede iterações, tempo e
+precisão, gera gráficos do erro ||x_k - x*|| (item g) e resume os resultados
+para a discussão (item h). Os gráficos são salvos em results/ e slides/figs/.
 
 Nota sobre condicionamento: na família tridiagonal do enunciado
 (diagonal 2, off-diagonal 0.5) tem-se kappa(Q) -> 3 quando N -> infinito
@@ -83,7 +83,7 @@ def caso_inicial(tol=1e-8, alpha=0.1):
     Q = tridiagonal_Q(2, 0.5)
     x0 = np.array([1.0, 0.0])
     print("=" * 78)
-    print(f"CASO INICIAL — N=2, Q=[[2,0.5],[0.5,2]], x0=(1,0), tol={tol:g}")
+    print(f"CASO INICIAL: N=2, Q=[[2,0.5],[0.5,2]], x0=(1,0), tol={tol:g}")
     print("=" * 78)
     res = comparar_metodos(Q, x0, tol=tol, alpha=alpha)
 
@@ -114,7 +114,7 @@ def caso_inicial(tol=1e-8, alpha=0.1):
         plt.savefig(os.path.join(SLIDES_FIGS_DIR, slide_name), dpi=150)
         plt.close()
 
-    # Item (g): erro por iteração — comparação entre os QUATRO métodos
+    # Item (g): compara o erro por iteração nos quatro métodos.
     plt.figure(figsize=(6.5, 3.8))
     for nome, cor in [("gradiente const α=0.1", "tab:blue"),
                       ("gradiente exato", "tab:orange"),
@@ -154,7 +154,7 @@ def vary_x0(x0s=((1, 0), (2, 2), (5, 5), (10, 10)), tol=1e-8, alpha=0.1):
     """Item (f), parte 1: pontos iniciais diferentes (N=2 fixo)."""
     Q = tridiagonal_Q(2, 0.5)
     print("\n" + "=" * 78)
-    print(f"ITEM (f) — VARIAÇÃO DO PONTO INICIAL (N=2, α={alpha:g})")
+    print(f"ITEM (f): VARIAÇÃO DO PONTO INICIAL (N=2, α={alpha:g})")
     print("=" * 78)
     for x0 in x0s:
         x0 = np.asarray(x0, dtype=float)
@@ -162,14 +162,14 @@ def vary_x0(x0s=((1, 0), (2, 2), (5, 5), (10, 10)), tol=1e-8, alpha=0.1):
         comparar_metodos(Q, x0, tol=tol, alpha=alpha)
     print("\nObservação: longe de x* o termo quártico domina e a curvatura "
           "local (3x_i²) cresce; o passo constante deixa de ser seguro "
-          "e pode divergir — Armijo adapta o passo e Newton converge em "
-          "poucas iterações (4–9), mas não é insensível a x0 (item h).")
+          "e pode divergir. Armijo reduz o passo; Newton convergiu em "
+          "4 a 9 iterações nos pontos testados.")
 
 
 def vary_N(ns=(2, 5, 10, 20, 50, 100), tol=1e-8, alpha=0.1):
-    """Item (f): para cada N, os 4 métodos — iterações, tempo e precisão."""
+    """Item (f): compara iterações, tempo e erro para diferentes valores de N."""
     print("\n" + "=" * 78)
-    print("ITEM (f) — VARIAÇÃO DE N, OS 4 MÉTODOS (x0 = 1s)")
+    print("ITEM (f): VARIAÇÃO DE N, QUATRO MÉTODOS (x0 = 1s)")
     print("=" * 78)
     metodos = ("const", "exact", "armijo", "newton")
     rotulos = {"const": "const", "exact": "exato",
@@ -235,10 +235,10 @@ def kappa_extension(N=50, betas=(0.5, 0.9, 0.99), tol=1e-8, alpha=0.1):
     """EXTENSÃO declarada: efeito de κ(Q) com tridiag(2, β), |β| < 1.
 
     No enunciado β é fixo em 0.5 (κ satura em ≈ 3); aqui β varia para
-    exibir o condicionamento — ponte com o Problema 7 (item e).
+    exibir o condicionamento. A análise também complementa o Problema 7 (item e).
     """
     print("\n" + "=" * 78)
-    print("EXTENSÃO — EFEITO DE κ(Q) (tridiag(2, β); o enunciado fixa β=0.5)")
+    print("EXTENSÃO: EFEITO DE κ(Q) (tridiag(2, β); no enunciado, β=0.5)")
     print("=" * 78)
     for beta in betas:
         Q = tridiagonal_Q(N, beta)
@@ -249,9 +249,9 @@ def kappa_extension(N=50, betas=(0.5, 0.9, 0.99), tol=1e-8, alpha=0.1):
         _, h_n = newton(Q, x0, tol, 1000)
         print(f"β={beta:<5g} κ={kappa:>7.1f} | Armijo: iters={h_a['iters']:>6d} "
               f"| Newton: iters={h_n['iters']:>4d}")
-    print("\nQuanto pior o condicionamento, mais zigzag no gradiente "
-          "(Aula 10, seção 7.9) e mais iterações; Newton é insensível a κ "
-          "porque pré-condiciona pela própria Hessiana (seção 7.10.3).")
+    print("\nNos casos testados, o gradiente Armijo precisou de mais iterações "
+          "quando κ aumentou. Newton manteve quatro iterações nesta série; "
+          "isso não garante independência de κ para outros problemas.")
 
 
 def run_all(tol=1e-8, alpha=0.1):
@@ -261,19 +261,18 @@ def run_all(tol=1e-8, alpha=0.1):
     vary_N(tol=tol, alpha=alpha)
     kappa_extension(tol=tol, alpha=alpha)
     print("\n" + "=" * 78)
-    print("ITEM (h) — SÍNTESE PARA A DISCUSSÃO FINAL")
+    print("ITEM (h): SÍNTESE")
     print("=" * 78)
     print("""  • Gradiente const : ~O(N²) por iteração com Q densa (O(N) se
-      tridiagonal); exige α seguro (Aula 10, eq. 7.25 — quadrática; aqui
+      tridiagonal); exige α seguro (Aula 10, eq. 7.25, para a quadrática; aqui
       assintótico) e pode divergir com x0 distante; convergência LINEAR.
   • Gradiente exato : menos iterações que const (passo ótimo na direção);
       custo extra do cúbico por iteração; ainda linear.
-  • Gradiente Armijo: robusto e barato — escolha padrão do gradiente.
+  • Gradiente Armijo: ajusta o passo e convergiu nos pontos testados.
   • Newton          : resolve Hf(x_k)d = ∇f(x_k) (sem inverter, item d);
       custo O(N³) com Q densa (O(N) com solver tridiagonal); converge com
-      ordem observada ≈3 perto de x* (garantia clássica quadrática;
+      ordem observada ≈3 perto de x* (a garantia clássica é quadrática;
       item g). Nos testes, foram 4 iterações ao variar N e κ, mas depende
-      de x0 (4–9 iterações).
-  Compromisso clássico (item h): custo baixo por iteração × muitas
-  iterações (gradiente) versus custo alto por iteração × pouquíssimas
-  iterações (Newton).""")
+      de x0 (4 a 9 iterações nos casos testados).
+  O gradiente custa menos por iteração, mas precisou de mais iterações
+  nestes exemplos. Newton custa mais por iteração e usou menos iterações.""")
