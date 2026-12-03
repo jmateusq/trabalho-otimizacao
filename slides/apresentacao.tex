@@ -223,7 +223,7 @@
     N=2  Q=tridiag(2, 0.5)  x0=[1.\ 0.]  tol=1e-08  alpha=0.1\par
     lambda(Q) in [1.5000, 2.5000]  kappa=1.667\par
     \smallskip
-    gradiente const alpha=0.1  iters= 99  f=2.4e-15  ||x-x*||=5.6e-08\par
+    gradiente const alpha=0.1  iters=113  f=2.5e-17  ||x-x*||=5.8e-09\par
     gradiente exato            iters= 13  f=2.4e-17  ||x-x*||=5.4e-09\par
     gradiente Armijo           iters= 15  f=9.9e-18  ||x-x*||=2.8e-09\par
     Newton                     iters=  4  f=9.3e-23  ||x-x*||=1.0e-11\par
@@ -400,24 +400,25 @@
         \toprule
         $N$ & const & exato & Armijo & Newton \\
         \midrule
-          2 &  61 &   1 &  16 & 4 \\
-          5 & 119 &  20 &  29 & 4 \\
-         10 & 115 &  21 &  37 & 4 \\
-         20 & 119 &  22 &  46 & 4 \\
-         50 & 119 &  22 &  72 & 4 \\
-        100 & 119 &  22 & 114 & 4 \\
+        2 &  68 &   1 &  16 & 4 \\
+        5 & 137 &  20 &  29 & 4 \\
+       10 & 132 &  21 &  37 & 4 \\
+       20 & 138 &  22 &  46 & 4 \\
+       50 & 138 &  22 &  72 & 4 \\
+      100 & 138 &  22 & 114 & 4 \\
         \bottomrule
       \end{tabular}\\[3pt]
-      {\scriptsize iterações até $\|\nabla f\|\le 10^{-8}$;
+      {\scriptsize iterações até $\|\nabla f\|\le 10^{-8}$ ou limite numérico;
       $x_0=(1,\dots,1)$.}
     \column{0.44\textwidth}
       \footnotesize
       \textbf{Tempo} ($N=100$, esta máquina):\\
-      const 8{,}9 ms \quad exato 4{,}5 ms\\
-      Armijo 8{,}6 ms \quad Newton 4{,}4 ms\\[4pt]
+      const 5{,}5 ms \quad exato 2{,}7 ms\\
+      Armijo 8{,}1 ms \quad Newton 5{,}7 ms\\[4pt]
       \textbf{Precisão final} ($N=100$):\\
       gradientes $\sim 10^{-8}$ (critério de parada);\\
       Newton $\sim 10^{-13}$ (ultrapassa o critério).\\[4pt]
+      {scriptsize Tempos: mediana de 5 execuções; variam com o ambiente.}\\[2pt]
       \textbf{Custo por iteração}: gradiente $O(N^2)$ com $Q$ densa
       ($O(N)$ se explorada a tridiagonal); Newton $O(N^3)$
       ($O(N)$ com solver tridiagonal).
@@ -437,14 +438,17 @@
         \toprule
         $x_0$ & const & exato & Armijo & Newton \\
         \midrule
-        $(1,0)$   &  99 & 13 & 15 & 4 \\
-        $(2,2)$   &  61 &  1 & 14 & 5 \\
+        $(1,0)$   & 113 & 13 & 15 & 4 \\
+        $(2,2)$   &  68 &  1 & 14 & 5 \\
         $(5,5)$   & diverge & 1 & 21 & 7 \\
         $(10,10)$ & diverge & 1 & 15 & 9 \\
         \bottomrule
       \end{tabular}\\[3pt]
       {\scriptsize iterações; $\alpha=0{,}1$,
       $\operatorname{tol}=10^{-8}$.}
+      {\scriptsize Em todas as execuções convergentes, o programa também
+      registra tempo (mediana de 5 execuções) e erro final; para os dois
+      pontos distantes, o passo constante diverge.}
     \column{0.46\textwidth}
       \footnotesize
       \textbf{Leitura:}
@@ -454,7 +458,7 @@
         \item o exato resolve em \textbf{1 passo} quando $x_0$ está na
           diagonal: $\nabla f(x_0)\parallel(1,1)$ e o mínimo na reta é
           $x^{*}=0$;
-        \item o Newton continua em poucas iterações (4--9), mas
+      \item o Newton continua em poucas iterações (4--9), mas
           \emph{não} é insensível a $x_0$;
         \item erro final: gradientes $\sim 10^{-8}$ (tol); Newton
           $10^{-11}$--$10^{-17}$;
@@ -520,7 +524,8 @@
       observada neste exemplo; preço:
       fatorar $Hf$ por iteração;
     \item \textbf{Compromisso}: com $N$ moderado e precisão alta,
-      Newton compensa.
+      Newton compensa neste conjunto de testes; não é garantia para todo
+      problema ou ponto inicial.
   \end{itemize}
 \end{frame}
 
