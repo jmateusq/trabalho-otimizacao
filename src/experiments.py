@@ -12,6 +12,7 @@ Problema 7), kappa_extension() usa tridiag(2, beta) com beta != 0.5
 como EXTENSÃO declarada para exibir o efeito de kappa no gradiente.
 """
 import os
+import statistics
 import time
 
 import numpy as np
@@ -34,6 +35,8 @@ plt.rcParams.update({
 
 RESULTS_DIR = os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results")
+SLIDES_FIGS_DIR = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "slides", "figs")
 
 
 def _erro(hist):
@@ -47,11 +50,12 @@ def _linha(nome, x, hist, t):
     marca = "" if finito else "   <-- DIVERGIU"
     return (f"{nome:<26s} iters={hist['iters']:>5d}  "
             f"f={hist['f'][-1]:.6e}  ‖∇f‖={hist['gnorm'][-1]:.3e}  "
-            f"‖x−x*‖={np.linalg.norm(x):.3e}  t={t * 1e3:8.2f} ms{marca}")
+            f"‖x−x*‖={np.linalg.norm(x):.3e}  t={t * 1e3:8.2f} ms  "
+            f"status={hist['status']}{marca}")
 
 
 def comparar_metodos(Q, x0, tol=1e-8, max_iter=1000, alpha=0.1,
-                     verbose=True):
+                     verbose=True, timing_repeats=5):
     """Roda os 4 métodos em (Q, x0) e devolve {nome: (x, hist, tempo)}."""
     specs = [
         (f"gradiente const α={alpha:g}", lambda: gradiente(Q, x0, "const", alpha, tol, max_iter)),
@@ -61,9 +65,13 @@ def comparar_metodos(Q, x0, tol=1e-8, max_iter=1000, alpha=0.1,
     ]
     out = {}
     for nome, fn in specs:
-        t0 = time.perf_counter()
         x, hist = fn()
-        out[nome] = (x, hist, time.perf_counter() - t0)
+        tempos = []
+        for _ in range(max(1, timing_repeats)):
+            t0 = time.perf_counter()
+            fn()
+            tempos.append(time.perf_counter() - t0)
+        out[nome] = (x, hist, statistics.median(tempos))
         if verbose:
             print(_linha(nome, x, hist, out[nome][2]))
     return out
@@ -80,6 +88,7 @@ def caso_inicial(tol=1e-8, alpha=0.1):
     res = comparar_metodos(Q, x0, tol=tol, alpha=alpha)
 
     os.makedirs(RESULTS_DIR, exist_ok=True)
+    os.makedirs(SLIDES_FIGS_DIR, exist_ok=True)
     cores = ["tab:blue", "tab:orange", "tab:green", "tab:red"]
 
     for chave, ylab, arq in [
@@ -100,6 +109,9 @@ def caso_inicial(tol=1e-8, alpha=0.1):
         plt.legend(fontsize=8)
         plt.tight_layout()
         plt.savefig(os.path.join(RESULTS_DIR, arq), dpi=150)
+        slide_name = {"fig1_f_iteracoes.png": "fig-f.png",
+                      "fig2_gnorm_iteracoes.png": "fig-gnorm.png"}[arq]
+        plt.savefig(os.path.join(SLIDES_FIGS_DIR, slide_name), dpi=150)
         plt.close()
 
     # Item (g): erro por iteração — comparação entre os QUATRO métodos
@@ -119,6 +131,7 @@ def caso_inicial(tol=1e-8, alpha=0.1):
     plt.tight_layout()
     plt.savefig(os.path.join(RESULTS_DIR, "fig3_erro_convergencia_local.png"),
                 dpi=150)
+    plt.savefig(os.path.join(SLIDES_FIGS_DIR, "fig-erro.png"), dpi=150)
     plt.close()
 
     print("\nTaxas locais observadas (últimas iterações):")
@@ -168,16 +181,23 @@ def vary_N(ns=(2, 5, 10, 20, 50, 100), tol=1e-8, alpha=0.1):
         x0 = np.ones(N)
         partes = [f"N={N:>4d}"]
         for m in metodos:
-            t0 = time.perf_counter()
-            if m == "newton":
-                x, h = newton(Q, x0, tol, 1000)
-            else:
-                x, h = gradiente(Q, x0, m, alpha, tol, 5000)
-            t = (time.perf_counter() - t0) * 1e3
+            def solve():
+                if m == "newton":
+                    return newton(Q, x0, tol, 1000)
+                return gradiente(Q, x0, m, alpha, tol, 5000)
+
+            x, h = solve()
+            tempos = []
+            for _ in range(5):
+                t0 = time.perf_counter()
+                solve()
+                tempos.append((time.perf_counter() - t0) * 1e3)
+            t = statistics.median(tempos)
             dados[m]["iters"].append(h["iters"])
             dados[m]["t"].append(t)
             dados[m]["erro"].append(float(np.linalg.norm(x)))
-            partes.append(f"{rotulos[m]}: {h['iters']:>4d}it {t:7.2f}ms")
+            partes.append(f"{rotulos[m]}: {h['iters']:>4d}it {t:7.2f}ms "
+                          f"erro={dados[m]['erro'][-1]:.1e}")
         print("  |  ".join(partes))
 
     os.makedirs(RESULTS_DIR, exist_ok=True)
@@ -205,6 +225,7 @@ def vary_N(ns=(2, 5, 10, 20, 50, 100), tol=1e-8, alpha=0.1):
         ax.legend(fontsize=8)
     fig.tight_layout()
     fig.savefig(os.path.join(RESULTS_DIR, "fig4_desempenho_N.png"), dpi=150)
+    fig.savefig(os.path.join(SLIDES_FIGS_DIR, "fig-N.png"), dpi=150)
     plt.close(fig)
     print(f"\nGráfico salvo em {RESULTS_DIR}/fig4_desempenho_N.png")
 
@@ -250,9 +271,9 @@ def run_all(tol=1e-8, alpha=0.1):
   • Gradiente Armijo: robusto e barato — escolha padrão do gradiente.
   • Newton          : resolve Hf(x_k)d = ∇f(x_k) (sem inverter, item d);
       custo O(N³) com Q densa (O(N) com solver tridiagonal); converge com
-      ordem observada ≈3 perto de x* (a garantia clássica é quadrática;
-      item g) — o erro cai como o cubo; iterações quase constantes em N,
-      insensível a κ (mas não a x0: 4–9 nos testes).
+      ordem observada ≈3 perto de x* (garantia clássica quadrática;
+      item g). Nos testes, foram 4 iterações ao variar N e κ, mas depende
+      de x0 (4–9 iterações).
   Compromisso clássico (item h): custo baixo por iteração × muitas
   iterações (gradiente) versus custo alto por iteração × pouquíssimas
   iterações (Newton).""")

@@ -1,6 +1,6 @@
 % ============================================================
-%  Métodos do Gradiente e de Newton — Problema 8
-%  Otimização Matemática — DC/CCET/UFSCar — 03/12/2026
+%  Métodos do Gradiente e de Newton: Problema 8
+%  Otimização Matemática, DC/CCET/UFSCar, 03/12/2026
 %  Compilar: pdflatex apresentacao.tex   (2x)
 % ============================================================
 \documentclass[aspectratio=169]{beamer}
@@ -31,10 +31,10 @@
 \setbeamercolor{comando}{bg=mDarkTeal!14, fg=black!85}
 
 \title{Métodos do Gradiente e de Newton}
-\subtitle{Problema 8 — Otimização Matemática}
+\subtitle{Problema 8: Otimização Matemática}
 \author{Felipe de Toledo Souza \,\textperiodcentered\, André Fortes
         \,\textperiodcentered\, José Mateus}
-\institute{DC/CCET/UFSCar — Prof.\ Celso Jorge Villas Boas}
+\institute{DC/CCET/UFSCar, Prof.\ Celso Jorge Villas Boas}
 \date{03 de dezembro de 2026}
 
 \begin{document}
@@ -53,9 +53,9 @@
     \underbrace{\tfrac{1}{4} \sum_{i=1}^{N} x_i^4}_{\text{\scriptsize quártico}}
   \end{equation*}
   \begin{itemize}
-    \item \textbf{Quadrático}: ``tigela'' elíptica — $Q$ dita a inclinação
+    \item \textbf{Quadrático}: ``tigela'' elíptica. $Q$ dita a inclinação
       e o alongamento;
-    \item \textbf{Quártico}: paredes íngremes — não-linear, porém convexa
+    \item \textbf{Quártico}: paredes íngremes. É não linear, porém convexa
       e coerciva.
   \end{itemize}
   \vfill
@@ -65,14 +65,14 @@
 \end{frame}
 
 % ------------------------------------------------------------
-\begin{frame}{(a) Gradiente e Hessiana — termo a termo}
+\begin{frame}{(a) Gradiente e Hessiana, termo a termo}
   \enunciado{a}{Escreva explicitamente a função $f(x_1, x_2)$ e calcule seu
   gradiente e sua Hessiana.}
   \begin{equation*}
     f(x_1, x_2) = x_1^2 + \tfrac{1}{2}\, x_1 x_2 + x_2^2
     + \tfrac{1}{4}\left(x_1^4 + x_2^4\right).
   \end{equation*}
-  \footnotesize Para o quártico, $\tfrac{d}{dx}\tfrac{x^4}{4} = x^3$ — o
+  \footnotesize Para o quártico, $\tfrac{d}{dx}\tfrac{x^4}{4} = x^3$. O
   gradiente soma a parte linear ($Qx$) e o termo cúbico ($x^{\odot 3}$):
   {\small
   \begin{equation*}
@@ -96,33 +96,33 @@
 \end{frame}
 
 % ------------------------------------------------------------
-\begin{frame}{(b) Minimizador global — quatro observações}
+\begin{frame}{(b) Minimizador global: quatro observações}
   \enunciado{b}{Determine analiticamente o minimizador global e justifique
   sua resposta.}
   \begin{enumerate}
     \item $Q \succ 0$: a parte quadrática é \emph{estritamente} positiva
       para todo $x \neq 0$;
-    \item a parte quártica é sempre $\geq 0$ — e vale zero \emph{somente}
+    \item a parte quártica é sempre $\geq 0$ e vale zero \emph{somente}
       quando $x = 0$;
     \item somando as duas: $f(x) > 0 = f(0)$ para todo $x \neq 0$;
     \item a Hessiana $Hf(x) = Q + \operatorname{diag}(3x_i^2)$ é sempre
-      positiva definida — Newton tem sistema linear único em todo ponto.
+      positiva definida. Newton tem sistema linear único em todo ponto.
   \end{enumerate}
   \begin{block}{Conclusão}
-    $x^{*} = 0$ e $f(x^{*}) = 0$ — \textbf{único} minimizador global
+    $x^{*} = 0$ e $f(x^{*}) = 0$: \textbf{único} minimizador global
     ($f$ é soma de partes estritamente convexas, portanto estritamente
     convexa).
   \end{block}
   \footnotesize
   \textbf{Consequência prática}: conhecer $x^{*}$ de antemão permite medir
-  o erro $\|x_k - x^{*}\|$ a cada iteração — é a métrica dos gráficos.
+  o erro $\|x_k - x^{*}\|$ a cada iteração, a métrica dos gráficos.
 \end{frame}
 
 % ------------------------------------------------------------
 \begin{frame}{(c) Primeira iteração, à mão ($\alpha = 0{,}1$)}
   \enunciado{c}{Calcule manualmente a primeira iteração do método de Newton
   e do método do gradiente com passo constante $\alpha = 0{,}1$.}
-  \footnotesize Em $x_0 = (1,\ 0)$ — o quártico só entra na 1ª coordenada
+  \footnotesize Em $x_0 = (1,\ 0)$, o quártico só entra na 1ª coordenada
   ($1^3 = 1$, $0^3 = 0$):
   {\small
   \begin{equation*}
@@ -132,14 +132,14 @@
   \end{equation*}}
   \begin{columns}[T]
     \column{0.46\textwidth}
-      \textcolor{cArmijo}{\textbf{Gradiente}} — um passo curto colina abaixo:
+      \textcolor{cArmijo}{\textbf{Gradiente}}, um passo curto colina abaixo:
       {\small
       \begin{equation*}
         x_1 = x_0 - 0{,}1\,(3;\ 0{,}5) = (0{,}7;\ -0{,}05)
       \end{equation*}}
       \small distância ao mínimo: $1{,}00 \to 0{,}70$ \; ($-30\%$)
     \column{0.54\textwidth}
-      \textcolor{cNewton}{\textbf{Newton}} — resolver
+      \textcolor{cNewton}{\textbf{Newton}}, resolvendo
       $Hf(x_0)\,d = \nabla f(x_0)$:
       {\small
       \begin{equation*}
@@ -167,7 +167,7 @@
       \begin{itemize}\footnotesize
         \item \textcolor{cConst}{constante}: simples, mas limitado pela
           curvatura;
-        \item \textcolor{cExato}{exato}: o melhor passo na direção — o
+        \item \textcolor{cExato}{exato}: o melhor passo na direção. O
           quártico gera um polinômio \emph{cúbico} em $\alpha$; a raiz é
           obtida numericamente (com bisseção de reserva);
         \item \textcolor{cArmijo}{Armijo}: ``aceite o passo se descer o
@@ -181,7 +181,7 @@
           $d = Hf^{-1}\nabla f$; resolver o sistema ($O(N^3)$;
           $\sim N^3/3$ na fatoração LU) é mais estável e mais barato que
           construir $Hf^{-1}$ inteira;
-        \item $Hf \succ 0$ sempre — solução única em todo ponto.
+        \item $Hf \succ 0$ sempre, portanto há solução única em todo ponto.
       \end{itemize}
   \end{columns}
   \vfill
@@ -191,7 +191,7 @@
 \end{frame}
 
 % ------------------------------------------------------------
-\begin{frame}{Demo ao vivo — comandos}
+\begin{frame}{Demo ao vivo: comandos}
   \footnotesize
   {\color{black!60}\# caso do enunciado: os 4 métodos + conferência manual}\\
   \texttt{python3 main.py}\\[8pt]
@@ -212,7 +212,7 @@
 \end{frame}
 
 % ------------------------------------------------------------
-\begin{frame}{Execução 1 — o caso do enunciado}
+\begin{frame}{Execução 1: caso do enunciado}
   \begin{beamercolorbox}[rounded=true,sep=4pt]{comando}
     \small\ttfamily python3 main.py
   \end{beamercolorbox}
@@ -223,7 +223,7 @@
     N=2  Q=tridiag(2, 0.5)  x0=[1.\ 0.]  tol=1e-08  alpha=0.1\par
     lambda(Q) in [1.5000, 2.5000]  kappa=1.667\par
     \smallskip
-    gradiente const alpha=0.1  iters= 99  f=2.4e-15  ||x-x*||=5.6e-08\par
+    gradiente const alpha=0.1  iters=113  f=2.5e-17  ||x-x*||=5.8e-09\par
     gradiente exato            iters= 13  f=2.4e-17  ||x-x*||=5.4e-09\par
     gradiente Armijo           iters= 15  f=9.9e-18  ||x-x*||=2.8e-09\par
     Newton                     iters=  4  f=9.3e-23  ||x-x*||=1.0e-11\par
@@ -248,7 +248,7 @@
 
 % ------------------------------------------------------------
 % ------------------------------------------------------------
-\begin{frame}{Execução 2 — passo exagerado}
+\begin{frame}{Execução 2: passo exagerado}
   \begin{beamercolorbox}[rounded=true,sep=4pt]{comando}
     \small\ttfamily python3 main.py --metodo const --alpha 1.2
   \end{beamercolorbox}
@@ -278,12 +278,12 @@
       \textbf{Por quê?}\ \ $\alpha = 1{,}2$ supera o limite da parte
       quadrática $2/\lambda_{\max}(Q) = 0{,}8$; perto de $x_0$,
       $\lambda_{\max}(Hf)\approx 5{,}08$ exige $\alpha<0{,}39$.
-      Cada passo \emph{amplifica} o erro — $f$ estoura em 6 iterações.
+      Cada passo \emph{amplifica} o erro, e $f$ estoura em 6 iterações.
   \end{columns}
 \end{frame}
 
 % ------------------------------------------------------------
-\begin{frame}{Execução 3 — ponto inicial distante}
+\begin{frame}{Execução 3: ponto inicial distante}
   \begin{beamercolorbox}[rounded=true,sep=4pt]{comando}
     \small\ttfamily python3 main.py --x0 10,10 --metodo const \par
     \small\ttfamily python3 main.py --x0 10,10 --metodo armijo
@@ -318,7 +318,7 @@
 \end{frame}
 
 % ------------------------------------------------------------
-\begin{frame}{Execução 4 — dimensão e vale estreito}
+\begin{frame}{Execução 4: dimensão e vale estreito}
   \begin{beamercolorbox}[rounded=true,sep=4pt]{comando}
     \small\ttfamily python3 main.py --N 100 --metodo newton \par
     \small\ttfamily python3 main.py --beta 0.99 --N 50 --metodo armijo
@@ -349,7 +349,7 @@
       \end{itemize}
       \textbf{Leitura:}\ \ Newton resolve em 4 iterações nos $N$
       testados (2 a 100); no vale estreito o Armijo zigue-zagueia
-      (1.247 iterações) — o condicionamento castiga o gradiente,
+      (1.247 iterações). O condicionamento castiga o gradiente,
       não o Newton.
   \end{columns}
 \end{frame}
@@ -371,16 +371,16 @@
         \end{pmatrix}
       \end{equation*}
       \small
-      cada variável interage \emph{apenas com suas vizinhas} — estrutura
+      cada variável interage \emph{apenas com suas vizinhas}, estrutura
       típica de cadeias e malhas (tridiagonal; o código a monta densa).
     \column{0.46\textwidth}
       \small
       \begin{itemize}
         \item as fórmulas não mudam:
           $\nabla f = Qx + x^{\odot 3}$ e
-          $Hf = Q + \operatorname{diag}(3x_i^2)$ — só $Q$ cresce;
+          $Hf = Q + \operatorname{diag}(3x_i^2)$; só $Q$ cresce;
         \item autovalores $\lambda_k = 2 + \cos\dfrac{k\pi}{N+1}$:
-          $\kappa(Q) \le 3$ ($\to 3$ quando $N\to\infty$) — o vale não fica
+          $\kappa(Q) \le 3$ ($\to 3$ quando $N\to\infty$), então o vale não fica
           mais estreito com $N$;
         \item $x^{*} = 0$ continua sendo o mínimo global.
       \end{itemize}
@@ -400,24 +400,25 @@
         \toprule
         $N$ & const & exato & Armijo & Newton \\
         \midrule
-          2 &  61 &   1 &  16 & 4 \\
-          5 & 119 &  20 &  29 & 4 \\
-         10 & 115 &  21 &  37 & 4 \\
-         20 & 119 &  22 &  46 & 4 \\
-         50 & 119 &  22 &  72 & 4 \\
-        100 & 119 &  22 & 114 & 4 \\
+        2 &  68 &   1 &  16 & 4 \\
+        5 & 137 &  20 &  29 & 4 \\
+       10 & 132 &  21 &  37 & 4 \\
+       20 & 138 &  22 &  46 & 4 \\
+       50 & 138 &  22 &  72 & 4 \\
+      100 & 138 &  22 & 114 & 4 \\
         \bottomrule
       \end{tabular}\\[3pt]
-      {\scriptsize iterações até $\|\nabla f\|\le 10^{-8}$;
+      {\scriptsize iterações até $\|\nabla f\|\le 10^{-8}$ ou limite numérico;
       $x_0=(1,\dots,1)$.}
     \column{0.44\textwidth}
       \footnotesize
       \textbf{Tempo} ($N=100$, esta máquina):\\
-      const 8{,}9 ms \quad exato 4{,}5 ms\\
-      Armijo 15 ms \quad Newton 2{,}0 ms\\[4pt]
+      const 5{,}5 ms \quad exato 2{,}7 ms\\
+      Armijo 8{,}1 ms \quad Newton 5{,}7 ms\\[4pt]
       \textbf{Precisão final} ($N=100$):\\
       gradientes $\sim 10^{-8}$ (critério de parada);\\
       Newton $\sim 10^{-13}$ (ultrapassa o critério).\\[4pt]
+      {\scriptsize Tempos: mediana de 5 execuções; variam com o ambiente.}\\[2pt]
       \textbf{Custo por iteração}: gradiente $O(N^2)$ com $Q$ densa
       ($O(N)$ se explorada a tridiagonal); Newton $O(N^3)$
       ($O(N)$ com solver tridiagonal).
@@ -437,14 +438,17 @@
         \toprule
         $x_0$ & const & exato & Armijo & Newton \\
         \midrule
-        $(1,0)$   &  99 & 13 & 15 & 4 \\
-        $(2,2)$   &  61 &  1 & 14 & 5 \\
+        $(1,0)$   & 113 & 13 & 15 & 4 \\
+        $(2,2)$   &  68 &  1 & 14 & 5 \\
         $(5,5)$   & diverge & 1 & 21 & 7 \\
         $(10,10)$ & diverge & 1 & 15 & 9 \\
         \bottomrule
       \end{tabular}\\[3pt]
       {\scriptsize iterações; $\alpha=0{,}1$,
       $\operatorname{tol}=10^{-8}$.}
+      {\scriptsize Em todas as execuções convergentes, o programa também
+      registra tempo (mediana de 5 execuções) e erro final; para os dois
+      pontos distantes, o passo constante diverge.}
     \column{0.46\textwidth}
       \footnotesize
       \textbf{Leitura:}
@@ -454,7 +458,7 @@
         \item o exato resolve em \textbf{1 passo} quando $x_0$ está na
           diagonal: $\nabla f(x_0)\parallel(1,1)$ e o mínimo na reta é
           $x^{*}=0$;
-        \item o Newton continua em poucas iterações (4--9), mas
+      \item o Newton continua em poucas iterações (4--9), mas
           \emph{não} é insensível a $x_0$;
         \item erro final: gradientes $\sim 10^{-8}$ (tol); Newton
           $10^{-11}$--$10^{-17}$;
@@ -464,7 +468,7 @@
 \end{frame}
 
 % ------------------------------------------------------------
-\begin{frame}{(g) Erro $\|x_k - x^{*}\|$ — como ler o gráfico}
+\begin{frame}{(g) Erro $\|x_k - x^{*}\|$: como ler o gráfico}
   \enunciado{g}{Produza gráficos da evolução do erro $\|x_k - x^{*}\|$ e
   investigue a convergência local de Newton em comparação com o método do
   gradiente.}
@@ -503,8 +507,8 @@
      & \textcolor{cArmijo}{\textbf{Gradiente}} & \textcolor{cNewton}{\textbf{Newton}} \\
     \midrule
     Custo por iteração & $O(N^2)$ denso* & $O(N^3)$ denso* \\
-    Convergência & linear ($q<1$) & ordem $\approx3$ (garantia 2) \\
-    Sensibilidade & $\alpha$, $\kappa(Q)$, $x_0$ & $x_0$ (pouco); $\kappa$ (não) \\
+    Convergência & linear ($q<1$) & quadrática local (observado $p\approx3$) \\
+    Sensibilidade & $\alpha$, curvatura, $x_0$ & $x_0$; sem busca linear global \\
     Requisitos & apenas $\nabla f$ & $Hf$ + solver linear \\
     \bottomrule
   \end{tabular}}\\[2pt]
@@ -516,10 +520,12 @@
       mas linear; em vales estreitos zigue-zagueia e pode divergir
       (Execuções 2 e 3);
     \item \textcolor{cNewton}{\textbf{Newton}}: modelo quadrático domina
-      perto de $x^{*}$; ordem $\approx3$ em 4--9 iterações; preço:
+      perto de $x^{*}$; garantia local quadrática e ordem $\approx3$
+      observada neste exemplo; preço:
       fatorar $Hf$ por iteração;
     \item \textbf{Compromisso}: com $N$ moderado e precisão alta,
-      Newton compensa.
+      Newton compensa neste conjunto de testes; não é garantia para todo
+      problema ou ponto inicial.
   \end{itemize}
 \end{frame}
 

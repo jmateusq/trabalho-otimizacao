@@ -87,11 +87,13 @@ def gradiente(Q, x0, method="armijo", alpha=0.1, tol=1e-8, max_iter=1000,
     x = np.asarray(x0, dtype=float).copy()
     g = _grad(x, Q)
     hist = {"x": [x.copy()], "f": [_f(x, Q)],
-            "gnorm": [np.linalg.norm(g)], "alpha": [], "iters": 0}
+            "gnorm": [np.linalg.norm(g)], "alpha": [], "iters": 0,
+            "status": "max_iter"}
 
     for k in range(max_iter):
         gnorm = np.linalg.norm(g)
         if gnorm <= tol:                       # critério principal (7.34)
+            hist["status"] = "converged"
             break
 
         # ---------- escolha do passo ----------
@@ -117,13 +119,15 @@ def gradiente(Q, x0, method="armijo", alpha=0.1, tol=1e-8, max_iter=1000,
             hist["gnorm"].append(np.nan)
             hist["alpha"].append(a)
             hist["iters"] = k + 1
+            hist["status"] = "diverged"
             break
 
         # ---------- parada combinada (Aula 10, 7.7) ----------
         dx = np.linalg.norm(x_new - x)
         df = abs(f_new - hist["f"][-1])
-        estagnado = (dx <= tol * (1.0 + np.linalg.norm(x)) and        # 7.35
-                     df <= tol * (1.0 + abs(hist["f"][-1])))           # 7.36
+        eps = np.finfo(float).eps
+        estagnado = (dx <= 10.0 * eps * (1.0 + np.linalg.norm(x)) and
+                     df <= 10.0 * eps * (1.0 + abs(hist["f"][-1])))
 
         g = _grad(x_new, Q)
         x = x_new
@@ -134,6 +138,11 @@ def gradiente(Q, x0, method="armijo", alpha=0.1, tol=1e-8, max_iter=1000,
         hist["iters"] = k + 1
 
         if estagnado:
+            hist["status"] = "converged" if np.linalg.norm(g) <= tol else "stagnated"
             break
+
+    else:
+        if np.linalg.norm(g) <= tol:
+            hist["status"] = "converged"
 
     return x, hist
