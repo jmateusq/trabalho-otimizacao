@@ -77,6 +77,13 @@ Q = [[2, 0.5], [0.5, 2]],  x0 = (1, 0)
 resolver `[[5,0.5],[0.5,2]] d = (3, 0.5)` → `d ≈ (0.5897, 0.1026)`;
 `x1 = x0 − d ≈ (0.4103, −0.1026)`.
 
+**Ordem local observada.** Para esta `f`, o Newton resolve exatamente a
+parte quadrática; o primeiro termo não modelado é cúbico. Perto de `x* = 0`,
+`Hf → Q` e
+`x_{k+1} = 2 Q^{-1} x_k^{⊙3} + O(‖x_k‖^5)`,
+logo `‖e_{k+1}‖ ≈ 2‖Q^{-1}‖ ‖e_k‖³` — **ordem 3**. A garantia clássica
+(quadrática) continua válida; os experimentos confirmam `p ≈ 3` para `N=2`.
+
 ## Generalização
 
 `Q` tridiagonal `N×N` com `2` na diagonal e `0.5` nas sub/superdiagonais.

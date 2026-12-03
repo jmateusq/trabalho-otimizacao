@@ -79,7 +79,7 @@ a demo ao vivo:
 python3 main.py --metodo const --alpha 1.2      # passo exagerado: divergência
 python3 main.py --x0 10,10 --metodo const       # longe de x*: diverge
 python3 main.py --x0 10,10 --metodo armijo      # Armijo adapta: converge
-python3 main.py --N 100 --metodo newton         # 4 iterações, qualquer N
+python3 main.py --N 100 --metodo newton         # 4 iterações (N=100)
 python3 main.py --beta 0.99 --N 50 --metodo armijo   # vale estreito (κ≈167)
 python3 main.py --experimentos                  # gráficos + tabelas (eixo C)
 ```

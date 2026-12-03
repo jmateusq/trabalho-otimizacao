@@ -23,6 +23,15 @@ from src.functions import f, tridiagonal_Q
 from src.gradient import gradiente
 from src.newton import newton
 
+plt.rcParams.update({
+    "font.size": 13,
+    "axes.titlesize": 13,
+    "axes.labelsize": 13,
+    "legend.fontsize": 9,
+    "xtick.labelsize": 11,
+    "ytick.labelsize": 11,
+})
+
 RESULTS_DIR = os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results")
 
@@ -94,23 +103,35 @@ def caso_inicial(tol=1e-8, alpha=0.1):
         plt.close()
 
     # Item (g): erro por iteração — comparação entre os QUATRO métodos
-    plt.figure(figsize=(7, 4.2))
+    plt.figure(figsize=(6.5, 3.8))
     for nome, cor in [("gradiente const α=0.1", "tab:blue"),
                       ("gradiente exato", "tab:orange"),
                       ("gradiente Armijo", "tab:green"),
                       ("Newton", "tab:red")]:
         _, hist, _ = res[nome]
-        plt.semilogy(_erro(hist), marker="o", ms=3, lw=1.2,
+        plt.semilogy(_erro(hist), marker="o", ms=3.5, lw=1.2,
                      color=cor, label=nome)
     plt.xlabel("iteração k")
     plt.ylabel("‖x_k − x*‖  (escala log)")
-    plt.title("Erro por iteração: linear (gradientes) × quadrático (Newton)")
+    plt.title("Erro por iteração (N=2): linear × Newton (ordem ≈ 3)")
     plt.grid(True, which="both", alpha=0.3)
-    plt.legend(fontsize=8)
+    plt.legend(fontsize=9)
     plt.tight_layout()
     plt.savefig(os.path.join(RESULTS_DIR, "fig3_erro_convergencia_local.png"),
                 dpi=150)
     plt.close()
+
+    print("\nTaxas locais observadas (últimas iterações):")
+    for nome, (_, hist, _) in res.items():
+        e = np.array(_erro(hist))
+        pos = e[e > 0]
+        if nome == "Newton" and len(pos) >= 3:
+            p = np.log(pos[-1] / pos[-2]) / np.log(pos[-2] / pos[-3])
+            print(f"  {nome:<26s} p≈{p:.2f}")
+        elif len(pos) >= 3:
+            qs = pos[1:] / pos[:-1]
+            q = float(np.exp(np.mean(np.log(qs[-5:]))))
+            print(f"  {nome:<26s} q≈{q:.3f}")
     print(f"\nGráficos salvos em {RESULTS_DIR}/fig1..fig3")
     return res
 
@@ -128,8 +149,8 @@ def vary_x0(x0s=((1, 0), (2, 2), (5, 5), (10, 10)), tol=1e-8, alpha=0.1):
         comparar_metodos(Q, x0, tol=tol, alpha=alpha)
     print("\nObservação: longe de x* o termo quártico domina e a curvatura "
           "local (3x_i²) cresce; o passo constante deixa de ser seguro "
-          "e pode divergir — Armijo adapta o passo e Newton é praticamente "
-          "insensível ao x0 (item h).")
+          "e pode divergir — Armijo adapta o passo e Newton converge em "
+          "poucas iterações (4–9), mas não é insensível a x0 (item h).")
 
 
 def vary_N(ns=(2, 5, 10, 20, 50, 100), tol=1e-8, alpha=0.1):
@@ -221,16 +242,17 @@ def run_all(tol=1e-8, alpha=0.1):
     print("\n" + "=" * 78)
     print("ITEM (h) — SÍNTESE PARA A DISCUSSÃO FINAL")
     print("=" * 78)
-    print("""  • Gradiente const : ~O(N) por iteração, mas exige α seguro
-      (Aula 10, eq. 7.25 — quadrática; aqui assintótico) e pode divergir
-      com x0 distante; convergência LINEAR, lenta perto de x*.
+    print("""  • Gradiente const : ~O(N²) por iteração com Q densa (O(N) se
+      tridiagonal); exige α seguro (Aula 10, eq. 7.25 — quadrática; aqui
+      assintótico) e pode divergir com x0 distante; convergência LINEAR.
   • Gradiente exato : menos iterações que const (passo ótimo na direção);
       custo extra do cúbico por iteração; ainda linear.
   • Gradiente Armijo: robusto e barato — escolha padrão do gradiente.
   • Newton          : resolve Hf(x_k)d = ∇f(x_k) (sem inverter, item d);
-      custo O(N³) por iteração, mas converge QUADRATICAMENTE perto de x*
-      (item g) — o erro cai na ordem do quadrado do anterior; número de
-      iterações quase constante, insensível a κ e a x0.
+      custo O(N³) com Q densa (O(N) com solver tridiagonal); converge com
+      ordem observada ≈3 perto de x* (a garantia clássica é quadrática;
+      item g) — o erro cai como o cubo; iterações quase constantes em N,
+      insensível a κ (mas não a x0: 4–9 nos testes).
   Compromisso clássico (item h): custo baixo por iteração × muitas
   iterações (gradiente) versus custo alto por iteração × pouquíssimas
   iterações (Newton).""")

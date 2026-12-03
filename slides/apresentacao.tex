@@ -73,7 +73,7 @@
     + \tfrac{1}{4}\left(x_1^4 + x_2^4\right).
   \end{equation*}
   \footnotesize Para o quártico, $\tfrac{d}{dx}\tfrac{x^4}{4} = x^3$ — o
-  gradiente soma a rampa ($Qx$) e o empuxo ($x^{\odot 3}$):
+  gradiente soma a parte linear ($Qx$) e o termo cúbico ($x^{\odot 3}$):
   {\small
   \begin{equation*}
     \nabla f(x) = Qx + x^{\odot 3}
@@ -96,7 +96,7 @@
 \end{frame}
 
 % ------------------------------------------------------------
-\begin{frame}{(b) Minimizador global — três observações}
+\begin{frame}{(b) Minimizador global — quatro observações}
   \enunciado{b}{Determine analiticamente o minimizador global e justifique
   sua resposta.}
   \begin{enumerate}
@@ -104,7 +104,9 @@
       para todo $x \neq 0$;
     \item a parte quártica é sempre $\geq 0$ — e vale zero \emph{somente}
       quando $x = 0$;
-    \item somando as duas: $f(x) > 0 = f(0)$ para todo $x \neq 0$.
+    \item somando as duas: $f(x) > 0 = f(0)$ para todo $x \neq 0$;
+    \item a Hessiana $Hf(x) = Q + \operatorname{diag}(3x_i^2)$ é sempre
+      positiva definida — Newton tem sistema linear único em todo ponto.
   \end{enumerate}
   \begin{block}{Conclusão}
     $x^{*} = 0$ e $f(x^{*}) = 0$ — \textbf{único} minimizador global
@@ -166,8 +168,8 @@
         \item \textcolor{cConst}{constante}: simples, mas limitado pela
           curvatura;
         \item \textcolor{cExato}{exato}: o melhor passo na direção — o
-          quártico gera um polinômio \emph{cúbico}, resolvido em forma
-          fechada;
+          quártico gera um polinômio \emph{cúbico} em $\alpha$; a raiz é
+          obtida numericamente (com bisseção de reserva);
         \item \textcolor{cArmijo}{Armijo}: ``aceite o passo se descer o
           suficiente'' ($c = 10^{-4}$, $\rho = 0{,}5$).
       \end{itemize}
@@ -176,9 +178,9 @@
       $Hf(x_k)\, d_k = \nabla f(x_k)$, \; $x_{k+1} = x_k - d_k$
       \begin{itemize}\footnotesize
         \item \emph{sistema, não inversa}: só queremos o vetor
-          $d = Hf^{-1}\nabla f$; fatorar e resolver ($\sim N^3/3$
-          operações) é mais estável e mais barato que construir
-          $Hf^{-1}$ inteira;
+          $d = Hf^{-1}\nabla f$; resolver o sistema ($O(N^3)$;
+          $\sim N^3/3$ na fatoração LU) é mais estável e mais barato que
+          construir $Hf^{-1}$ inteira;
         \item $Hf \succ 0$ sempre — solução única em todo ponto.
       \end{itemize}
   \end{columns}
@@ -202,7 +204,7 @@
     \hfill \textcolor{cArmijo}{$\to$ adapta o passo}\\[8pt]
   {\color{black!60}\# generalização para $N$ variáveis}\\
   \texttt{python3 main.py --N 100 --metodo newton}
-    \hfill \textcolor{cNewton}{$\to$ 4 iterações, qualquer $N$}\\
+    \hfill \textcolor{cNewton}{$\to$ 4 iterações ($N=100$)}\\
   \texttt{python3 main.py --beta 0.99 --N 50 --metodo armijo}
     \hfill \textcolor{cArmijo}{$\to$ vale estreito}\\[8pt]
   {\color{black!60}\# experimentos completos (gráficos + tabelas)}\\
@@ -215,32 +217,32 @@
     \small\ttfamily python3 main.py
   \end{beamercolorbox}
   \vspace{3pt}
+  \begin{beamercolorbox}[rounded=true,sep=5pt]{terminal}
+    \scriptsize\ttfamily
+    {\color{black!60}\# saída resumida}\par
+    N=2  Q=tridiag(2, 0.5)  x0=[1.\ 0.]  tol=1e-08  alpha=0.1\par
+    lambda(Q) in [1.5000, 2.5000]  kappa=1.667\par
+    \smallskip
+    gradiente const alpha=0.1  iters= 99  f=2.4e-15  ||x-x*||=5.6e-08\par
+    gradiente exato            iters= 13  f=2.4e-17  ||x-x*||=5.4e-09\par
+    gradiente Armijo           iters= 15  f=9.9e-18  ||x-x*||=2.8e-09\par
+    Newton                     iters=  4  f=9.3e-23  ||x-x*||=1.0e-11\par
+    \smallskip
+    conferencia: grad alpha=0.1  teorico=(0.7, -0.05)   |diff|=0\par
+    conferencia: Newton          teorico~(0.4103, -0.1026)  |diff|=2.6e-09
+  \end{beamercolorbox}
+  \vspace{3pt}
   \begin{columns}[T]
-    \column{0.54\textwidth}
-      \begin{beamercolorbox}[rounded=true,sep=5pt]{terminal}
-        \footnotesize\ttfamily
-        N=2 \ Q=tridiag(2, 0.5) \ x0=[1.\ 0.]\par
-        \smallskip
-        gradiente const alpha=0.1 \hfill iters=99 \ f=2.4e-15\par
-        gradiente exato \hfill iters=13 \ f=2.4e-17\par
-        gradiente Armijo \hfill iters=15 \ f=9.9e-18\par
-        Newton \hfill iters=4 \ f=9.3e-23\par
-        \smallskip
-        Conferencia com o calculo manual:\par
-        \ gradiente alpha=0.1 : teorico=(0.7, -0.05) \hfill |diff|=0\par
-        \ Newton : teorico\~{}(0.4103, -0.1026) \hfill |diff|=2.6e-09
-      \end{beamercolorbox}
-    \column{0.44\textwidth}
-      \footnotesize
-      \textbf{Sem flags} $\Rightarrow$ valores do enunciado:
-      \begin{itemize}\scriptsize
-        \item $N=2$ e $Q=\operatorname{tridiag}(2;\ 0{,}5)$;
-        \item $x_0 = (1, 0)$, \ $\alpha = 0{,}1$, \ $\operatorname{tol}=10^{-8}$;
-        \item roda os 4 métodos e confere o cálculo manual.
-      \end{itemize}
-      \textbf{Leitura:} 99 iterações (linear) contra \textbf{4} do Newton
-      (quadrático) — e o manual do slide (c) bate com o código
-      ($|diff| = 0$).
+    \column{0.48\textwidth}
+      \scriptsize
+      \textbf{Sem flags} $\Rightarrow$ caso do enunciado:
+      $N=2$, $Q=\operatorname{tridiag}(2;0{,}5)$,
+      $x_0=(1,0)$, $\alpha=0{,}1$, $\operatorname{tol}=10^{-8}$.
+    \column{0.48\textwidth}
+      \scriptsize
+      \textbf{Leitura:} 99 iterações (linear) contra \textbf{4} do
+      Newton (ordem $\approx3$); o cálculo manual do slide (c) bate
+      com o código ($|diff|=0$).
   \end{columns}
 \end{frame}
 
@@ -259,10 +261,11 @@
         \smallskip
         k=0: f=1.25e+00\par
         k=1: f=1.94e+01\par
-        k=2: f=1.00e+05\par
+        k=2: f=9.98e+04\par
         k=3: f=3.25e+16\par
         k=4: f=1.14e+51\par
-        k=5: f=inf
+        k=5: f=4.94e+154\par
+        k=6: f=inf
       \end{beamercolorbox}
     \column{0.44\textwidth}
       \footnotesize
@@ -272,10 +275,10 @@
         \item \texttt{--alpha 1.2}: tamanho do passo (o do enunciado é
           $0{,}1$).
       \end{itemize}
-      \textbf{Por quê?}\ \ $\alpha = 1{,}2$ supera o limite de
-      estabilidade $2/\lambda_{\max}(Q) = 0{,}8$: cada passo
-      \emph{amplifica} o erro — $f$ cresce explosivamente até estourar
-      em 6 iterações.
+      \textbf{Por quê?}\ \ $\alpha = 1{,}2$ supera o limite da parte
+      quadrática $2/\lambda_{\max}(Q) = 0{,}8$; perto de $x_0$,
+      $\lambda_{\max}(Hf)\approx 5{,}08$ exige $\alpha<0{,}39$.
+      Cada passo \emph{amplifica} o erro — $f$ estoura em 6 iterações.
   \end{columns}
 \end{frame}
 
@@ -295,7 +298,8 @@
         k=1: f=3.66e+07\par
         k=2: f=1.96e+19\par
         k=3: f=2.99e+54\par
-        k=4: f=inf\par
+        k=4: f=1.07e+160\par
+        k=5: f=inf\par
         \smallskip
         armijo \hfill iters=15 \ f=5.7e-18
       \end{beamercolorbox}
@@ -307,8 +311,8 @@
         \item \texttt{--metodo}: const (fixo) ou armijo (retrocesso).
       \end{itemize}
       \textbf{Por quê?}\ \ em $(10,10)$ o quártico dá curvatura local
-      $\lambda_{\max}(Hf) \approx 302$: o passo seguro cai para
-      $\alpha < 0{,}007$ e o $\alpha = 0{,}1$ explode; o Armijo
+      $\lambda_{\max}(Hf) \approx 302{,}5$: o passo seguro cai para
+      $\alpha < 0{,}0066$ e o $\alpha = 0{,}1$ explode; o Armijo
       \emph{recua} o passo até haver descida suficiente.
   \end{columns}
 \end{frame}
@@ -343,10 +347,10 @@
         \item \texttt{--beta 0.99}: fora da diagonal (enunciado: $0{,}5$)
           $\Rightarrow$ $\kappa \approx 167$, vale estreito.
       \end{itemize}
-      \textbf{Leitura:}\ \ Newton despenca em 4 iterações em
-      \emph{qualquer} $N$; no vale estreito o Armijo zigue-zagueia
+      \textbf{Leitura:}\ \ Newton resolve em 4 iterações nos $N$
+      testados (2 a 100); no vale estreito o Armijo zigue-zagueia
       (1.247 iterações) — o condicionamento castiga o gradiente,
-      nunca o Newton.
+      não o Newton.
   \end{columns}
 \end{frame}
 
@@ -368,7 +372,7 @@
       \end{equation*}
       \small
       cada variável interage \emph{apenas com suas vizinhas} — estrutura
-      típica de cadeias e malhas ($Q$ esparsa).
+      típica de cadeias e malhas (tridiagonal; o código a monta densa).
     \column{0.46\textwidth}
       \small
       \begin{itemize}
@@ -376,8 +380,85 @@
           $\nabla f = Qx + x^{\odot 3}$ e
           $Hf = Q + \operatorname{diag}(3x_i^2)$ — só $Q$ cresce;
         \item autovalores $\lambda_k = 2 + \cos\dfrac{k\pi}{N+1}$:
-          $\kappa(Q) \to 3$ — o vale fica sempre bem comportado;
+          $\kappa(Q) \le 3$ ($\to 3$ quando $N\to\infty$) — o vale não fica
+          mais estreito com $N$;
         \item $x^{*} = 0$ continua sendo o mínimo global.
+      \end{itemize}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{(f) Variando $N$: iterações, tempo e precisão}
+  \enunciado{f}{Investigue problemas com diferentes números de variáveis e
+  pontos iniciais. Compare o número de iterações, o tempo computacional e a
+  precisão das soluções.}
+  \begin{columns}[T]
+    \column{0.54\textwidth}
+      \centering
+      \footnotesize
+      \begin{tabular}{r r r r r}
+        \toprule
+        $N$ & const & exato & Armijo & Newton \\
+        \midrule
+          2 &  61 &   1 &  16 & 4 \\
+          5 & 119 &  20 &  29 & 4 \\
+         10 & 115 &  21 &  37 & 4 \\
+         20 & 119 &  22 &  46 & 4 \\
+         50 & 119 &  22 &  72 & 4 \\
+        100 & 119 &  22 & 114 & 4 \\
+        \bottomrule
+      \end{tabular}\\[3pt]
+      {\scriptsize iterações até $\|\nabla f\|\le 10^{-8}$;
+      $x_0=(1,\dots,1)$.}
+    \column{0.44\textwidth}
+      \footnotesize
+      \textbf{Tempo} ($N=100$, esta máquina):\\
+      const 8{,}9 ms \quad exato 4{,}5 ms\\
+      Armijo 15 ms \quad Newton 2{,}0 ms\\[4pt]
+      \textbf{Precisão final} ($N=100$):\\
+      gradientes $\sim 10^{-8}$ (critério de parada);\\
+      Newton $\sim 10^{-13}$ (ultrapassa o critério).\\[4pt]
+      \textbf{Custo por iteração}: gradiente $O(N^2)$ com $Q$ densa
+      ($O(N)$ se explorada a tridiagonal); Newton $O(N^3)$
+      ($O(N)$ com solver tridiagonal).
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{(f) Variando o ponto inicial ($N=2$)}
+  \enunciado{f}{Investigue problemas com diferentes números de variáveis e
+  pontos iniciais. Compare o número de iterações, o tempo computacional e a
+  precisão das soluções.}
+  \begin{columns}[T]
+    \column{0.52\textwidth}
+      \centering
+      \footnotesize
+      \begin{tabular}{l r r r r}
+        \toprule
+        $x_0$ & const & exato & Armijo & Newton \\
+        \midrule
+        $(1,0)$   &  99 & 13 & 15 & 4 \\
+        $(2,2)$   &  61 &  1 & 14 & 5 \\
+        $(5,5)$   & diverge & 1 & 21 & 7 \\
+        $(10,10)$ & diverge & 1 & 15 & 9 \\
+        \bottomrule
+      \end{tabular}\\[3pt]
+      {\scriptsize iterações; $\alpha=0{,}1$,
+      $\operatorname{tol}=10^{-8}$.}
+    \column{0.46\textwidth}
+      \footnotesize
+      \textbf{Leitura:}
+      \begin{itemize}\itemsep=1pt
+        \item o gradiente constante \emph{diverge} para $x_0$ distante
+          (a curvatura $3x_i^2$ cresce);
+        \item o exato resolve em \textbf{1 passo} quando $x_0$ está na
+          diagonal: $\nabla f(x_0)\parallel(1,1)$ e o mínimo na reta é
+          $x^{*}=0$;
+        \item o Newton continua em poucas iterações (4--9), mas
+          \emph{não} é insensível a $x_0$;
+        \item erro final: gradientes $\sim 10^{-8}$ (tol); Newton
+          $10^{-11}$--$10^{-17}$;
+        \item tempos por execução: $<5$ ms ($N=2$).
       \end{itemize}
   \end{columns}
 \end{frame}
@@ -388,47 +469,26 @@
   investigue a convergência local de Newton em comparação com o método do
   gradiente.}
   \begin{columns}[T]
-    \column{0.58\textwidth}
+    \column{0.60\textwidth}
       \includegraphics[width=\linewidth]{figs/fig-erro.png}
-    \column{0.40\textwidth}
-      \small
-      Em escala \textbf{log}, reta = taxa constante (\emph{linear}).
-      \begin{center}
-      \begin{tabular}{lr}
+    \column{0.38\textwidth}
+      \scriptsize
+      \centering
+      \begin{tabular}{l r r}
         \toprule
-        método & iterações \\
+        método & it. & taxa \\
         \midrule
-        \textcolor{cConst}{constante $\alpha = 0{,}1$} & 99 \\
-        \textcolor{cExato}{busca exata} & 13 \\
-        \textcolor{cArmijo}{Armijo} & 15 \\
-        \textcolor{cNewton}{Newton} & \textbf{4} \\
+        \textcolor{cConst}{const} & 99 & $q\approx0{,}85$ \\
+        \textcolor{cExato}{exato} & 13 & $q\approx0{,}24$ \\
+        \textcolor{cArmijo}{Armijo} & 15 & $q\approx0{,}25$ \\
+        \textcolor{cNewton}{Newton} & \textbf{4} & $p\approx3{,}0$ \\
         \bottomrule
-      \end{tabular}
-      \end{center}
-      O Newton \emph{despenca} no final:
-      $\|e_{k+1}\| \approx C\,\|e_k\|^2$ — \textbf{quadrática}.
-  \end{columns}
-\end{frame}
-
-% ------------------------------------------------------------
-\begin{frame}{(f) Variando $N$: iterações, demora e precisão por método}
-  \enunciado{f}{Investigue problemas com diferentes números de variáveis e
-  pontos iniciais. Compare o número de iterações, o tempo computacional e a
-  precisão das soluções.}
-  \begin{columns}[T]
-    \column{0.58\textwidth}
-      \includegraphics[width=\linewidth]{figs/fig-N.png}
-    \column{0.40\textwidth}
-      \footnotesize
-      \begin{itemize}
-        \item \textbf{Iterações}: os passos do gradiente pioram com $N$;
-          o Newton fica \textbf{sempre em 4} — insensível à dimensão;
-        \item \textbf{Demora}: gradiente custa $O(N)$ por iteração;
-          Newton paga $O(N^3)$, milissegundos até $N = 100$;
-        \item \textbf{Precisão}: \emph{mais iterações não compram
-          precisão} — Newton entrega $\sim 10^{-13}$ contra
-          $\sim 10^{-8}$ dos demais.
-      \end{itemize}
+      \end{tabular}\\[3pt]
+      {\scriptsize $q=\|e_{k+1}\|/\|e_k\|$; $p$: ordem observada ($N=2$).}\\[4pt]
+      \raggedright
+      Em escala \textbf{log}, reta $=$ taxa constante
+      (\emph{linear}). O Newton \emph{despenca}: $p\approx3$; a teoria
+      garante $p\ge2$ e aqui o primeiro termo não modelado é cúbico.
   \end{columns}
 \end{frame}
 
@@ -437,27 +497,29 @@
   \enunciado{h}{Discuta as vantagens e limitações dos dois métodos,
   especialmente a velocidade de convergência e o custo computacional por
   iteração.}
-  {\small
+  {\footnotesize
   \begin{tabular}{l l l}
     \toprule
      & \textcolor{cArmijo}{\textbf{Gradiente}} & \textcolor{cNewton}{\textbf{Newton}} \\
     \midrule
-    Custo por iteração & $O(N)$ & $O(N^3)$ (sistema linear) \\
-    Convergência & linear & \textbf{quadrática} (local) \\
-    Sensibilidade & a $\alpha$, $\kappa(Q)$, $x_0$ & robusto \\
+    Custo por iteração & $O(N^2)$ denso* & $O(N^3)$ denso* \\
+    Convergência & linear ($q<1$) & ordem $\approx3$ (garantia 2) \\
+    Sensibilidade & $\alpha$, $\kappa(Q)$, $x_0$ & $x_0$ (pouco); $\kappa$ (não) \\
     Requisitos & apenas $\nabla f$ & $Hf$ + solver linear \\
     \bottomrule
-  \end{tabular}}
+  \end{tabular}}\\[2pt]
+  {\scriptsize *Com a tridiagonal explorada: gradiente $O(N)$ e solver
+  $O(N)$; o código atual monta $Q$ densa.}
   \vfill
   \begin{itemize}\footnotesize
-    \item \textcolor{cArmijo}{\textbf{Gradiente}}: barato, mas segue a
-      inclinação \emph{local} — em vales estreitos zigue-zague que piora
-      com o condicionamento;
-    \item \textcolor{cNewton}{\textbf{Newton}}: perto de $x^{*}$ a função
-      parece quadrática e o modelo é minimizado em um passo — erro ao
-      quadrado; preço: fatorar a Hessiana por iteração;
-    \item \textbf{Compromisso}: com $N$ moderado e precisão alta, o custo do
-      Newton se paga em pouquíssimas iterações.
+    \item \textcolor{cArmijo}{\textbf{Gradiente}}: barato por iteração,
+      mas linear; em vales estreitos zigue-zagueia e pode divergir
+      (Execuções 2 e 3);
+    \item \textcolor{cNewton}{\textbf{Newton}}: modelo quadrático domina
+      perto de $x^{*}$; ordem $\approx3$ em 4--9 iterações; preço:
+      fatorar $Hf$ por iteração;
+    \item \textbf{Compromisso}: com $N$ moderado e precisão alta,
+      Newton compensa.
   \end{itemize}
 \end{frame}
 
